@@ -10,9 +10,9 @@ The report has two pages:
 
 ## 🚆 Annual Passenger Volume Dashboard (2015–2025)
 
-![Annual Passenger Volume Dashboard](./annual-demo.gif)
-
 Tracks average working-day passenger traffic across SBB stations over a 10-year period (2015–2025).
+
+![Annual Passenger Volume Dashboard](./GIF%20-%20Annual%20Passenger%20Volume%20SBB.gif)
 
 ### What This Dashboard Shows
 - **2025 Overview:** 2,616.8K average daily passengers across SBB stations (+6.76% vs. 2024's 2,451K).
