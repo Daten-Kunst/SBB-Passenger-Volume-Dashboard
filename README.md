@@ -18,10 +18,10 @@ Tracks average working-day passenger traffic across SBB stations over a 10-year 
 - **2025 Overview:** 2,616.8K average daily passengers across SBB stations (+6.76% vs. 2024's 2,451K).
 - **Geographic Distribution:** National map of SBB stations scaled by average daily volume.
 - **Top 5 Hubs (2015–2025 avg/day):** Zürich HB (399.7K), Bern (295.4K), Genève (158.1K), Luzern (145.7K), and Lausanne (131.0K).
-- **10-Year Trends:** Selected station trend (defaults to Bern when no station is selected) alongside a Top 5 hub comparison showing the 2020 drop and post-COVID recovery.
+- **10-Year Trends:** Selected station trend (defaults to Bern when no station is selected) and Top 5 hub comparison showing the 2020 drop and post-COVID recovery.
 
 ### 📂 Data Source
-🔗 [SBB Open Data Portal — `anzahl-sbb-bahnhofbenutzer`](https://data.sbb.ch/explore/dataset/anzahl-sbb-bahnhofbenutzer/information/?dataChart)
+🔗 [SBB Open Data Portal — `anzahl-sbb-bahnhofbenutzer`](https://data.sbb.ch/explore/assets/anzahl-sbb-bahnhofbenutzer/view/)
 
 | Field | Details |
 | :--- | :--- |
@@ -30,19 +30,19 @@ Tracks average working-day passenger traffic across SBB stations over a 10-year 
 | Publisher | SBB CFF FFS (OGD Switzerland) |
 | Frequency | Annual (filtered to 2015–2025) |
 
-### Data Preparation & Notes
-- **Filtering `Unité`:** The raw SBB export mixes working-day averages (`DP/jour ouvré`) and all-day averages (`DP/jour`). Filtered to `DP/jour ouvré` in Power Query to avoid double-counting and keep full coverage for all major stations, including Bern.
-- **Scope & Types:** Filtered to `Year >= 2015`, cleaned station names (`Text.Trim`, `Text.Clean`), set `Users` and `Year` to Whole Numbers, and aggregated multi-year visuals (map and Top 5 chart) by Average instead of Sum.
+### ℹ️ Data Preparation & Notes
+- **Filtering `Unité`:** Filtered to `DP/jour ouvré` (working-day average) in Power Query to avoid double-counting with `DP/jour` and keep full coverage across all major hubs.
+- **Scope & Types:** Filtered to `Year >= 2015`, cleaned station names (`Text.Trim`, `Text.Clean`), set `Users` and `Year` to Whole Numbers, and aggregated multi-year visuals (map and Top 5 chart) by Average.
+
+### 🧠 DAX Highlights
+
+| Measure | Purpose |
+| :--- | :--- |
+| `SBB Users 2025` & `SBB Users 2024` | Isolate 2025 and 2024 daily averages to drive the KPI card's YoY comparison (`+6.76%`). |
+| `Bern Annual Usage` | Defaults the bottom-left trend chart to Bern when no station is selected in the slicer. |
 
 ### 🎨 Design & Colors
 Built around SBB's red/white/grey palette, with the Top 5 stations colored after their cantonal flags (Zürich = blue, Bern = red, Vaud = green).
-
-### DAX Highlights
-
-| Feature | Purpose |
-| :--- | :--- |
-| Default station logic (`Bern Annual Usage`) | Defaults the bottom-left trend chart to Bern when no station is selected in the slicer. |
-| YoY comparison (`SBB Users 2025` / `SBB Users 2024`) | Powers the 2025 vs. 2024 KPI card comparison. |
 
 ---
 
