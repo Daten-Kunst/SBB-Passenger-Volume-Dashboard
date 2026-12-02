@@ -48,12 +48,9 @@ Built around SBB's red/white/grey palette, with the Top 5 stations colored after
 <p align="center">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
 
 ## 📆 Monthly Passenger Trains Dashboard (2024–2025)
-
-<img width="2124" height="1274" alt="GIF - Monthly Passenger TrainsSBB" src="https://github.com/user-attachments/assets/e78d9d31-b055-4ba7-913d-5a4c492e78f4" />
-
 Tracks daily passenger train operations by Swiss municipality across a 12-month window (July 2024 – June 2025), paired with Canton Bern hotel arrivals to compare rail supply against seasonal tourism demand.
 
-![Monthly Passenger Trains Dashboard](./monthly-demo.gif)
+<img width="2124" height="1274" alt="GIF - Monthly Passenger TrainsSBB" src="https://github.com/user-attachments/assets/e78d9d31-b055-4ba7-913d-5a4c492e78f4" />
 
 ### What This Dashboard Shows
 - **Municipality Breakdown (2024 vs. 2025):** Average daily passenger trains, prior-year comparison, and YoY % change across the top municipalities.
