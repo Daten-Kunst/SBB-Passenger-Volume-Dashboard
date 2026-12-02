@@ -43,7 +43,9 @@ Tracks average working-day passenger traffic across SBB stations over a 10-year 
 ### 🎨 Design & Colors
 Built around SBB's red/white/grey palette, with the Top 5 stations colored after their cantonal flags (Zürich = blue, Bern = red, Vaud = green).
 
----
+<br>
+
+<p align="center">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
 
 ## 📆 Monthly Passenger Trains Dashboard (2024–2025)
 
