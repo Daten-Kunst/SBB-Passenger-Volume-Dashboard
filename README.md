@@ -1,11 +1,10 @@
-# 🚆 Swiss Railway Passenger Volume Dashboards (SBB CFF FFS)
+# 🚆 Swiss Railway Passenger Traffic Dashboards (SBB CFF FFS)
 
-Power BI project analyzing station traffic across Switzerland using official open data from SBB CFF FFS, the Federal Office of Transport (BAV), and the Federal Statistical Office (FSO).
+Power BI project analyzing passenger demand and daily passenger train operations across Switzerland using official open data from SBB CFF FFS, the Federal Office of Transport (FOT/BAV), and the Federal Statistical Office (FSO).
 
 The report has two pages:
-- **Annual Passenger Volume (2015–2025):** 10-year traffic trends across SBB stations.
-- **Monthly Passenger Volume (2024–2025):** Monthly seasonality by municipality and Bern tourism comparison.
-
+- **Annual Passenger Volume (2015–2025):** 10-year working-day passenger trends across SBB stations.
+- **Monthly Passenger Trains (2024–2025):** Daily passenger train volume by Swiss municipality and comparison with Canton Bern hotel arrivals.
 ---
 
 ## 🚆 Annual Passenger Volume Dashboard (2015–2025)
@@ -46,58 +45,63 @@ Built around SBB's red/white/grey palette, with the Top 5 stations colored after
 
 ---
 
-## 📆 Monthly Passenger Volume Dashboard (2024–2025)
+## 📆 Monthly Passenger Trains Dashboard (2024–2025)
 
-![Monthly Passenger Volume Dashboard](./monthly-demo.gif)
+Tracks daily passenger train operations by Swiss municipality across a 12-month window (July 2024 – June 2025), paired with Canton Bern hotel arrivals to compare rail supply against seasonal tourism demand.
 
-Looks at monthly traffic fluctuations across Swiss municipalities for 2024–2025, with a focus on Bern to compare rail activity against hotel arrivals.
+![Monthly Passenger Trains Dashboard](./monthly-demo.gif)
 
 ### What This Dashboard Shows
-- **Municipality Breakdown (2024 vs. 2025):** Planned vs. actual daily usage and prior-year comparison by municipality.
-- **Top 5 Municipalities:** Side-by-side comparison of Switzerland's busiest SBB nodes.
-- **Bern – Monthly Usage:** Month-by-month evolution showing seasonal peaks and dips.
-- **🏨 Tourism Correlation (Bern):** Monthly rail activity plotted against FSO hotel arrivals.
+- **Municipality Breakdown (2024 vs. 2025):** Average daily passenger trains, prior-year comparison, and YoY % change across the top municipalities.
+- **Top 5 Municipalities:** Side-by-side comparison of Switzerland's busiest passenger rail hubs (**Zürich**, **Bern**, **Winterthur**, **Luzern**, and **Genève**).
+- **Selected Municipality Trend:** Month-by-month passenger train volume (defaults to **Bern** when no municipality is selected).
+- **🏨 Bern Rail Supply vs. Tourism Demand:** Compares Bern's daily passenger train frequency against monthly Canton Bern hotel arrivals.
 
-### 📂 Data Sources
+### 📂 Data Sources (and Why Each Was Used)
 
-**1. SBB Monthly Passenger Usage**
+**1. SBB Monthly Train Counts (`zugzahlen_pro_monat`)**
 🔗 https://data.sbb.ch/explore/dataset/zugzahlen_pro_monat/information/?sort=reihung
+- **Why it's used:** SBB only publishes passenger headcounts annually, so this dataset provides the monthly rail view by tracking average daily **trains** per track segment (`Abschnitt`). 
 
 | Field | Description |
 | :--- | :--- |
-| `DTV_Bezugsmonat` | Actual average daily usage (reference month) |
-| `DTV_P_Bezugsmonat` | Planned average daily usage (reference month) |
-| `DTV_Vorjahresmonat` | Same month in the previous year |
+| `DTV_P_Bezugsmonat` | Average daily passenger trains (reference month) |
+| `DTV_P_Vorjahresmonat` | Average daily passenger trains (same month previous year) |
 
-**2. BAV Station List (Bahnhofliste)**
+**2. BAV Stop Registry (`Haltestellen / Betriebspunkt.csv`)**
 🔗 https://www.bav.admin.ch/de/haltestellen-des-oeffentlichen-verkehrs-geoiv-id-982
+- **Why it's used:** The raw SBB monthly file only logs technical track segments (`Abschnitt`) and contains no city or municipality column. Merging with the official BAV registry maps segment endpoints (`bis`) to Swiss municipalities (`Gemeinde`).
 
 | Field | Description |
 | :--- | :--- |
-| `BPUIC` | Unique SBB station code |
-| `Station_Name` | Official station name |
-| `Gemeinde` | Municipality associated with the station |
+| `BPUIC` / Stop code | Official Swiss public transport stop identifier |
+| `Gemeinde` | Official Swiss municipality associated with the stop |
 
-*Used to map SBB line segments (`Abschnitt`) to official station names and municipalities.*
-
-**3. FSO Tourism Data (Bern)**
+**3. FSO Hotel Tourism Data — Canton Bern (`px-x-1003020000_102`)**
 🔗 https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-1003020000_102/px-x-1003020000_102/px-x-1003020000_102.px/
+- **Why it's used:** Adds external seasonal demand context to test whether SBB adjusts daily passenger train frequency in Bern during peak tourist months.
 
 | Field | Description |
 | :--- | :--- |
-| `Arrivals` | Monthly hotel arrivals |
-| `Overnight stays` | Monthly overnight stays |
+| `Arrivals` | Daily average hotel arrivals across Canton Bern (monthly) |
 
 ### ℹ️ Data Preparation (Power Query)
-- Split the `Abschnitt` field into `von` and `bis`, using `bis` as the destination station.
-- Merged with the BAV stop registry (`Betriebspunkt.csv`) on station code to attach municipality names.
-- Built a shared monthly `Date` field to link rail traffic and Bern tourism data.
-- Filtered to 2024–2025 and removed unused technical columns.
+- Split `Abschnitt` into `Abschnitt_von` and `Abschnitt_bis`, using `Abschnitt_bis` as the destination endpoint.
+- Merged with the BAV stop registry (`Betriebspunkt.csv`) to attach official Swiss municipality names (`Gemeinde`).
+- Built a shared monthly `Date` field to align SBB train traffic with FSO hotel arrivals.
+
+### 🧠 DAX Highlights
+
+| Measure | Purpose |
+| :--- | :--- |
+| `Avg Daily Passenger Trains` & `(LY)` | Uses `AVERAGEX` over monthly dates to sum track segments per municipality first, then average across months, avoiding multi-month inflation. |
+| `Passenger Trains YoY %` | Computes year-over-year percentage change by municipality. |
+| `Selected Municipality Passenger Trains` | Defaults the top-right trend chart to Bern when no municipality is selected in the slicer. |
+| `Bern Passenger Trains (Avg/Day)` | Keeps the bottom-right Bern tourism comparison locked to Bern even when another municipality is selected. |
 
 ### 🎨 Design & Colors
-Follows the SBB transport palette: SBB Red (`#D52B1E`) for emphasis and Bern visuals, white for background clarity, and grey/black for labels and structure.
+Follows SBB's red/white/grey palette (`#D52B1E` for Bern and key series, neutral greys for comparisons and structure).
 
 ### 🧠 Key Insights
-- Zürich remains the busiest municipality across both years.
-- Bern shows clear monthly seasonality in rail usage.
-- Hotel arrivals partially track Bern's monthly rail activity.
+- **Major passenger hubs:** Zürich (~14K/day), Bern (~7.0K/day), and Winterthur (~6.1K/day) lead daily passenger train volume, with Luzern and Genève rounding out the Top 5 once freight traffic is excluded.
+- **Stable rail supply vs. seasonal tourism:** While Canton Bern hotel arrivals swing sharply between summer peaks (>11K/day) and November lows (~5K/day), Bern's daily passenger train frequency stays nearly constant (~6.9K–7.2K/day), reflecting SBB's clock-face timetable (*Taktfahrplan*), which absorbs seasonal demand through train capacity rather than schedule cuts.
